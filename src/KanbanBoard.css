@@ -1,0 +1,179 @@
+body {
+  background: linear-gradient(135deg, #c3ecf7, #fcd3de);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Board container */
+.board {
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Columns (To Do, In Progress, Done) */
+.column {
+  flex: 1;
+  min-width: 280px;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.column:hover {
+  transform: translateY(-5px);
+}
+
+/* Column Header */
+.column h2 {
+  text-align: center;
+  color: #264653;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+/* Column color variants */
+.column-red { border-top: 5px solid #e63946; }
+.column-yellow { border-top: 5px solid #f4a261; }
+.column-green { border-top: 5px solid #2a9d8f; }
+
+/* Task Cards */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 10px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+  cursor: grab;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Task Form */
+.task-form {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.task-input {
+  padding: 12px;
+  border: 2px solid #ccc;
+  border-radius: 24px;
+  width: 350px;
+  font-size: 1rem;
+  background: #fff;
+  transition: border-color 0.3s;
+}
+
+.task-input:focus {
+  border-color: #2a9d8f;
+  outline: none;
+}
+
+.add-btn {
+  padding: 12px 24px;
+  border-radius: 24px;
+  background-color: #2a9d8f;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #21867a;
+}
+
+/* Delete Area */
+.trash-drop-zone {
+  margin: 30px auto;
+  padding: 20px;
+  border: 3px dashed #ff6b6b;
+  border-radius: 12px;
+  color: #ff6b6b;
+  text-align: center;
+  font-size: 1.2rem;
+  background-color: #fff0f0;
+  transition: all 0.3s ease;
+  width: 60%;
+}
+
+.trash-drop-zone:hover {
+  background-color: #ffd6d6;
+}
+
+/* Modal Styling */
+.model-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.model {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.model-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.delete-btn {
+  background: #e63946;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #457b9d;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Input inside card (edit mode) */
+.card input.edit-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 8px;
+  font-size: 1rem;
+}
